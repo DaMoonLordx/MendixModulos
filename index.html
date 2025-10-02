@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Módulos con sidebars funcionando</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.x/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  /* Estilos comunes para los sidebars */
+  .sidebar {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 250px;
+    height: calc(100vh - 70px);
+    background-color: #f8f9fa;
+    border-right: 1px solid #ddd;
+    padding-top: 1rem;
+    overflow-y: auto;
+    z-index: 1050;
+  }
+
+/* Cuando una sección tiene sidebar, empuja su contenido */
+.with-sidebar {
+margin-left: 260px; /* 250 + 10 de separación */
+}
+
+/* Unidades (dentro de módulos) ocultas por defecto */
+.unidad {
+display: none;
+}
+
+/* Ocultar por defecto todas las secciones directas del main;
+el JS mostrará la que corresponda al cargar */
+main > section {
+display: none;
+}
+
+/* Asegura que los list-group-item activen visualmente */
+.list-group-item.active {
+background-color: #0d6efd;
+color: white;
+} </style>
+
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container">
+    <a class="navbar-brand" href="#">Become a Rapid Developer</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#" onclick="mostrarSeccion('inicio')">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('modulos')">Módulos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('objetivos')">Objetivos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="mostrarSeccion('recursos')">Recursos</a></li>
+      </ul>
+      <a class="btn btn-primary ms-lg-3" href="#" onclick="mostrarSeccion('welcome')">Empezar Módulo 1</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Sidebars -->
+
+<div id="sidebar" class="sidebar">
+  <div class="list-group">
+    <a class="list-group-item list-group-item-action" onclick="mostrarSeccion('welcome')">Bienvenida!</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarSeccion('interfaz')">Interfaz de la Academia</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarSeccion('ecosistemaMendix')">Ecosistema Mendix</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarSeccion('descargaMendix')">Descarga Mendix Studio Pro</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarSeccion('setUpPerfil')">Configura tu perfil</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarSeccion('summary')">Resumen</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarSeccion('revisionCono')">Revisión de conocimientos</a>
+  </div>
+</div>
+
+<div id="sidebarInterfaz" class="sidebar">
+  <div class="list-group">
+    <a class="list-group-item list-group-item-action" onclick="mostrarUnidad('summary2')">Resumen</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarUnidad('alm')">Gestión del Ciclo de Vida</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarUnidad('learnnow')">Caso: LearnNow</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarUnidad('create-project')">Crear Proyecto</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarUnidad('knowledge-check')">Revisión de Conocimientos</a>
+  </div>
+</div>
+
+<div id="sidebarMod3" class="sidebar">
+  <div class="list-group">
+    <a class="list-group-item list-group-item-action" onclick="mostrarUnidad('mod3-intro')">1. Introducción y Desarrollo</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarUnidad('mod3-desktop')">2. Desktop Modeler</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarUnidad('mod3-layout')">3. Layout y Widgets</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarUnidad('mod3-botones')">4. Botones y Páginas</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarUnidad('mod3-dominio')">5. Modelo de Dominio</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarUnidad('mod3-import')">6. Importar Proyecto</a>
+    <a class="list-group-item list-group-item-action" onclick="mostrarUnidad('mod3-check')">8. Preguntas</a>
+  </div>
+</div>
+
+<!-- Main content -->
+
+<main class="flex-grow-1">
+
+  <!-- Inicio (hero + cards etc) -->
+
+  <section id="inicio" class="py-5 text-center bg-primary text-white">
+    <div class="container">
+      <h1 class="display-4">Módulo 1: Introducción</h1>
+      <p class="lead">Descubre qué es Mendix y cómo usar los recursos de la Academy...</p>
+      <a class="btn btn-light btn-lg mt-3" href="#" onclick="mostrarSeccion('modulos')">Ver módulos</a>
+    </div>
+  </section>
+
+  <section id="modulos" class="py-5">
+    <div class="container">
+      <h2 class="mb-4">Los módulos</h2>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col">
+          <div class="card h-100 border-primary" style="cursor:pointer;" onclick="mostrarSeccion('welcome')">
+            <div class="card-body">
+              <h5 class="card-title">Módulo 1</h5>
+              <p class="card-text">Introducción y recursos.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border-primary" style="cursor:pointer;" onclick="mostrarSeccion('mod2')">
+            <div class="card-body">
+              <h5 class="card-title">Módulo 2</h5>
+              <p class="card-text">Gestión del ciclo y colaboración.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border-primary" style="cursor:pointer;" onclick="mostrarSeccion('mod3')">
+            <div class="card-body">
+              <h5 class="card-title">Módulo 3</h5>
+              <p class="card-text">Construcción de la app y modelos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="objetivos" class="py-5 bg-light">
+    <div class="container">
+      <h2>Objetivos</h2>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">Entender qué es Mendix y su ecosistema.</li>
+        <li class="list-group-item">Reconocer los componentes de la Academy.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="recursos" class="py-5">
+    <div class="container">
+      <h2>Recursos</h2>
+      <ul>
+        <li><a href="https://academy.mendix.com/" target="_blank">Mendix Academy</a></li>
+        <li><a href="https://docs.mendix.com/" target="_blank">Documentación Mendix</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Secciones del Módulo 1 (usadas por sidebar #sidebar) -->
+
+  <section id="welcome" class="py-5 bg-light">
+    <div class="container">
+      <h1>¡Bienvenido!</h1>
+      <p>¡Bienvenido a la ruta de aprendizaje Rapid Developer! ¡Es un gusto tenerte aquí!</p>
+    <p>Esta ruta de aprendizaje es para todos los que quieren aprender a construir aplicaciones con la Plataforma Mendix. No importa si tienes experiencia técnica o no, al final de esta ruta de aprendizaje serás capaz de usar Mendix y crear aplicaciones increíbles.</p>
+    <p>Al finalizar esta ruta de aprendizaje, serás capaz de:</p>
+    <ul>
+      <li>Describir los diferentes componentes de la plataforma Mendix y su función</li>
+      <li>Configurar tu perfil en la Comunidad Mendix</li>
+      <li>Establecer una colaboración sólida con tu equipo mediante Mendix</li>
+      <li>Reconocer los elementos de la interfaz de usuario de Mendix Studio Pro</li>
+      <li>Crear páginas en tu aplicación</li>
+      <li>Agregar y estructurar datos en el Modelo de Dominio de tu aplicación</li>
+      <li>Usar asociaciones para conectar diferentes tipos de datos y formar relaciones en tu aplicación</li>
+      <li>Crear lógica personalizada en tu aplicación con Microflows</li>
+      <li>Automatizar procesos dentro de una aplicación</li>
+      <li>Asegurar que tu aplicación incluya datos válidos y consistentes</li>
+      <li>Proteger tu aplicación</li>
+    </ul>
+    <p>La ruta Rapid Developer consiste en diez módulos. Cada módulo incluye varias unidades más pequeñas, como explicaciones, ejercicios y revisiones de conocimiento. Te recomendamos seguir todos los ejercicios para obtener experiencia práctica trabajando con Mendix.</p>
+    <p>Si te quedas atascado en algún momento, puedes descargar la aplicación solución en los Recursos del módulo de Conclusión.</p>
+    <h3>Examen</h3>
+    <p>Al completar esta ruta, puedes rendir el examen para obtener el Certificado Rapid Developer. El examen consiste en 50 preguntas de opción múltiple. Para aprobar, tu puntaje general debe ser superior al 75% y el puntaje por categoría al menos 40%. ¡Luego serás un Mendix Rapid Developer certificado!</p>
+    <p>¡Prepárate para divertirte al estilo Mendix!</p>
+    </div>
+  </section>
+
+  <section id="interfaz" class="py-5 bg-light">
+    <div class="container">
+      <h1>Interfaz de la Academia</h1>
+       <p>La interfaz de la Academia utiliza una forma visual e intuitiva de ayudarte a alcanzar tus metas de aprendizaje. Contiene los siguientes elementos:</p>
+
+    <h3>Módulos y Lecciones</h3>
+    <p>Esta ruta de aprendizaje consiste en varios módulos. Cada módulo contiene diferentes lecciones, que incluyen:</p>
+    <ul>
+      <li><strong>Teoría:</strong> Los conceptos fundamentales se explican en las lecciones teóricas. Se utiliza un caso de negocio (<em>Jimmy’s Learning App</em>) como ejemplo para ilustrar estos conceptos. También se usan ejemplos cotidianos para explicar nociones más abstractas, como entidades y funciones. En algunos casos, imágenes ayudan a visualizar procesos.</li>
+      <li><strong>Práctica:</strong> ¡La mejor manera de aprender es poner en práctica este nuevo conocimiento! Por eso esta ruta de aprendizaje contiene muchos ejercicios y guías paso a paso. Mantente al día con las historias de usuario y ayuda a Jimmy a construir la aplicación de sus sueños. Si quieres un reto extra, intenta los ejercicios sin mirar las instrucciones paso a paso, y luego revisa si lo hiciste todo correctamente.</li>
+      <li><strong>Resumen:</strong> Al final de cada módulo encontrarás un resumen de lo que aprendiste.</li>
+      <li><strong>Revisión de Conocimientos:</strong> No olvides realizar la revisión de conocimientos en cada módulo. Si respondes correctamente la mayoría de las preguntas, puedes continuar al siguiente módulo. Si no, repasa la teoría y los ejercicios antes de avanzar. ¡No te preocupes! Puedes hacer la revisión de conocimientos tantas veces como quieras. Los resultados no afectan tu examen de certificación.</li>
+    </ul>
+
+    <h3>Recursos</h3>
+    <p>En muchas lecciones encontrarás material útil que puedes descargar. Los recursos más comunes son:</p>
+    <ul>
+      <li>La última versión de la aplicación usada en el caso de negocio (<em>Jimmy’s Learning App</em>). Puedes usarla para revisar tu trabajo, saltar a un módulo de interés o continuar con el entrenamiento incluso si la aplicación que construiste no funciona correctamente.</li>
+      <li>Archivos Excel que puedes importar en tu proyecto.</li>
+      <li>Una aplicación solución proporcionada al final de la ruta de aprendizaje para que revises tu trabajo.</li>
+    </ul>
+
+    <h3>Retroalimentación</h3>
+    <p>Si tienes comentarios mientras avanzas en esta ruta, puedes enviarlos usando el botón de <em>Feedback</em> a la derecha de la pantalla.</p>
+    <p>Al final de la ruta de aprendizaje, encontrarás una encuesta donde podrás dar tu retroalimentación general.</p>
+  </div>
+    </div>
+  </section>
+
+  <section id="ecosistemaMendix" class="py-5 bg-light">
+    <div class="container">
+      <h1>Ecosistema Mendix</h1>
+      <p>Mendix ofrece una variedad de herramientas que puedes usar para construir y gestionar tus aplicaciones.</p>
+
+    <p>Exploremos un poco más el ecosistema descrito arriba, comenzando con Gestión de Proyectos en Línea a la 1 en punto y avanzando en el sentido de las agujas del reloj:</p>
+
+    <h3>Gestión de Proyectos en Línea</h3>
+    <p>Uno de los entornos de la plataforma Mendix que usarás es el Portal Mendix. Desde allí, puedes crear nuevas aplicaciones, gestionar tus aplicaciones existentes (o proyectos) y comunicarte con tu equipo. También es posible vincular una aplicación Mendix con Jira si gestionas tus proyectos desde allí. Para aprender a configurar el Conector de Jira, consulta este documento. En el módulo 2 conocerás a fondo el Portal Mendix, ya que lo usarás para crear y gestionar tu propia aplicación.</p>
+
+    <h3>Marketplace</h3>
+    <p>El Marketplace es donde descargas el entorno de desarrollo (Mendix Studio Pro) para comenzar a construir tu aplicación. También es tu lugar para encontrar widgets personalizados (componentes pequeños) y módulos (funciones completas) que puedes usar para hacer tus aplicaciones aún más increíbles.</p>
+    <p>Por ejemplo, en el futuro, podrías querer usar Google Maps para mostrar a los usuarios su ubicación o enviar notificaciones push. Puedes descargar esta funcionalidad y más desde el Marketplace directamente en tu app. Incluso puedes crear tu propio contenido personalizado y compartirlo con el mundo o solo con tu organización a través del Marketplace.</p>
+
+    <h3>Atlas UI</h3>
+    <p>¿Necesitas ayuda para estilizar tu aplicación y hacerla fácil de usar? Visita nuestro sitio Atlas UI para ver los widgets y bloques de construcción listos para usar que puedes aplicar para que tu app Mendix sea más atractiva y fácil de usar.</p>
+
+    <h3>Mendix Studio Pro</h3>
+    <p>Si vas a ser un desarrollador Mendix, pasarás la mayor parte de tu tiempo en Mendix Studio Pro porque aquí es donde se hace el trabajo pesado al construir tu aplicación.</p>
+    <p>Studio Pro ofrece toda la funcionalidad de la plataforma Mendix en un solo programa descargable. Este editor funciona en tu máquina local con Windows y muestra las páginas en modo WYSIWYG (lo que ves es lo que obtienes). Esto significa que al editar una página, se verá exactamente como cuando la app esté en ejecución. Studio Pro también permite controlar con precisión la interfaz, la lógica personalizada, la seguridad e integración con servicios externos. También permite escribir código personalizado en Java o JavaScript si tu aplicación lo requiere.</p>
+
+    <h3>Catálogo</h3>
+    <p>Al desarrollar tu aplicación, puedes encontrar y usar datos proporcionados por otras apps. Las fuentes de datos registradas se encuentran en el panel de Integración, y garantizan consistencia en los datos usados en toda la organización. El Catálogo es un directorio inteligente (como una "guía telefónica") que se usa en tiempo de diseño para que una app pueda apuntar directamente a otra app y recuperar los datos necesarios.</p>
+
+    <h3>Soporte</h3>
+    <p>Si el problema no está en cómo estilizar o construir tu app, y algo realmente parece estar roto (por ejemplo, no puedes ni visitar ni editar tu app), contacta a nuestro equipo de soporte, ¡y harán todo lo posible para ayudarte!</p>
+
+    <h3>Comunidad Mendix</h3>
+    <p>La Comunidad Mendix es donde puedes comunicarte con otros desarrolladores, recolectar puntos y badges para mostrar tus habilidades en Mendix. Aquí puedes hacer preguntas a tus compañeros y enviar ideas para nuevas funcionalidades de Mendix.</p>
+
+    <h3>Documentación Mendix</h3>
+    <p>Cuando no estés seguro de cómo usar una característica de la plataforma, consulta nuestra Documentación. Aquí encontrarás la guía completa de referencia de Mendix y prácticos how-tos. La información puede ser un poco técnica, así que si necesitas más ayuda (o no encuentras lo que buscas), el siguiente paso es acudir a la Comunidad Mendix.</p>
+
+    <h3>Tip</h3>
+    <p>Desde Mendix Studio Pro, presiona la tecla F1 para ir inmediatamente a la documentación de la plataforma sobre la parte específica del programa que estás viendo.</p>
+
+    <h3>Academia Mendix</h3>
+    <p>Ya seas principiante o avanzado, persona de negocio creando apps o desarrollador técnico experimentado, la Academia cubre contenido para todo tipo de usuarios y niveles para ayudarte a cumplir tus objetivos. Aquí encontrarás rutas de aprendizaje como esta, así como temas más avanzados y cursos en video más cortos. El contenido se actualiza y amplía regularmente, ¡así que vuelve de vez en cuando para mantenerte informado y seguir mejorando!</p>
+
+    <p>Ahora, ¡vamos a empezar en el camino hacia el desarrollo rápido instalando Studio Pro!</p>
+    </div>
+  </section>
+
+  <section id="descargaMendix" class="py-5 bg-light">
+    <div class="container">
+      <h1>Descarga Mendix Studio Pro</h1>
+      <p>Mendix Studio Pro es un programa que se instala en tu computadora después de descargarlo desde el Marketplace. ¡De hecho, hagámoslo ahora! Ve allí e instala Studio Pro 10.0.0 en tu computadora.</p>
+    
+    <p>Este proceso puede tardar un poco, así que si quieres, puedes continuar con el siguiente tema mientras Mendix Studio Pro se descarga e instala. Si necesitas orientación durante este proceso, consulta <em>Cómo instalar Mendix Studio Pro</em>.</p>
+    
+    <p>¿Estás usando un dispositivo Mac? Usando una máquina virtual de Windows, puedes ejecutar Mendix Studio Pro en tu Mac. Para más información, sigue esta guía paso a paso.</p>
+    </div>
+  </section>
+
+  <section id="setUpPerfil" class="py-5 bg-light">
+    <div class="container">
+      <h1>Configura tu perfil de la comunidad</h1>
+    <p>Ahora ya sabes bastante sobre Mendix. ¡Es momento de que tú y la comunidad Mendix se conozcan un poco mejor! Para presentarte, configura tu perfil de la comunidad.</p>
+    
+    <ol>
+      <li>Ve al Mendix Portal.</li>
+      <li>Selecciona el ícono de avatar en la esquina superior derecha y haz clic en <strong>Ver tu perfil</strong>.</li>
+    </ol>
+    
+    <p>Ahora estás en la página de tu perfil. ¿Ves la insignia gris de Mendix? Representa tu nivel en Mendix. Una vez que completes esta ruta de aprendizaje y apruebes el examen de certificación, serás un Rapid Developer. ¡Esta insignia se volverá verde y mostrará a todos que sabes construir aplicaciones con Mendix!</p>
+    
+    <p>Haz clic en el ícono de <strong>Configuración</strong> para agregar tus habilidades y escribir un resumen sobre ti.</p>
+    
+    <p>¿Qué sigue? ¿Quieres cambiar tu foto de perfil? Puedes hacerlo en la página de Configuración del perfil. Haz clic en <strong>Información general</strong> en el menú de la izquierda y luego en <strong>Editar Avatar</strong> para cambiar tu foto.</p>
+    
+    <p>¡No olvides guardar tus cambios!</p>
+    
+    <p>Después de completar toda la información necesaria, puedes hacer tu perfil público. Para hacerlo, ve a la pestaña <strong>Avanzado</strong> del menú de configuración. Desplázate hasta la sección <strong>Visibilidad del perfil</strong> al final de la página y haz clic en <strong>Hacer mi perfil público</strong>.</p>
+    </div>
+  </section>
+
+  <section id="summary" class="py-5 bg-light">
+    <div class="container">
+      <h1>Resumen</h1>
+    <p>¿Notas todas las marcas de verificación verdes junto a cada tema? Indican las lecciones que ya has completado. Tu progreso en el primer módulo, la Introducción, ¡ya está casi al 100%! ¡Felicidades!</p>
+    
+    <p>En este módulo, te familiarizaste con la interfaz de la Academy, aprendiste sobre los diferentes elementos que conforman la plataforma Mendix, descargaste Studio Pro y configuraste tu perfil en la Comunidad Mendix.</p>
+    
+    <p>¡Prepárate y comienza tu viaje creando aplicaciones!</p>
+    </div>
+  </section>
+
+  <section id="revisionCono" class="py-5 bg-light">
+    <div class="container">
+      <h1>Revisión de Conocimientos</h1>
+      <ol>
+      <li>¿Qué es Mendix Studio Pro?<br>
+        a) Una herramienta para analizar grandes datos usando algoritmos avanzados de Business Intelligence.<br>
+        b) Una herramienta donde puedes programar tu aplicación web usando HTML.<br>
+        c) Una herramienta CRM que ofrece capacidades CRM listas para usar.<br>
+        d) Una herramienta para crear, desarrollar y desplegar aplicaciones innovadoras a gran velocidad.
+      </li>
+      <li>Quieres compartir algo en el Marketplace. Quieres que sea visible solo para personas dentro de tu empresa. ¿Es esto posible?<br>
+        a) No<br>
+        b) Sí
+      </li>
+      <li>¿Dónde puedes hacer preguntas a tus compañeros y enviar ideas para nuevas funcionalidades de Mendix?<br>
+        a) Soporte (Support)<br>
+        b) Comunidad (Community)<br>
+        c) Academia (Academy)<br>
+        d) Marketplace
+      </li>
+    </ol>
+    </div>
+  </section>
+
+  <!-- Módulo 2 (con unidades .unidad) -->
+
+  <section id="mod2" class="py-5 bg-light">
+    <!-- Sidebar mostrado desde #sidebarInterfaz -->
+    <div class="container">
+      <h1>Módulo 2</h1>
+    </div>
+
+```
+<!-- Unidades internas -->
+<section id="summary2" class="unidad py-4 bg-white">
+  <div class="container"><h2>Resumen Módulo 2</h2>
+    <p>En este módulo aprendiste cómo Mendix facilita la colaboración entre los equipos de IT y negocio siguiendo la metodología Agile. Aprendiste a gestionar todo el ciclo de vida de una aplicación, desde la captura de requisitos hasta la iteración basada en feedback.</p>
+      <p>Exploraste nuestro caso de uso "LearnNow", donde Jimmy desea crear una aplicación para gestionar cursos de capacitación. Aprendiste a crear proyectos, invitar miembros del equipo, definir roles, redactar historias de usuario y preparar tu primer sprint.</p>
+      <p>También viste cómo usar la plataforma Mendix para visualizar el progreso del equipo y cómo Scrum se integra dentro del desarrollo ágil.</p>
+</div>
+</section>
+<section id="alm" class="unidad py-4 bg-white">
+  <div class="container"><h2>Gestión del Ciclo de Vida de la Aplicación</h2>
+      <p>Una aplicación puede compararse con un organismo vivo, y Mendix te apoya en todas las etapas de desarrollo, desde los primeros pasos hasta su retiro. Esto se conoce como <strong>Application Lifecycle Management (ALM)</strong>, un sistema integrado de personas, procesos y herramientas que guía el desarrollo de la aplicación.</p>
+      <p>Mendix soporta ALM porque crear aplicaciones transformadoras requiere experimentación rápida, iteraciones frecuentes y colaboración cercana entre IT y negocio. A diferencia de otras herramientas que solo se enfocan en el despliegue, Mendix acompaña cada fase del ciclo y permite que los equipos multidisciplinarios trabajen juntos creando un lenguaje común entre negocio e IT.</p>
+      <p>En resumen, puedes gestionar todo el ciclo de vida de la aplicación desde un solo lugar: ¡Mendix!</p>
+</div>
+</section>
+<section id="learnnow" class="unidad py-4 bg-white">
+  <div class="container"><h2>Nuestro Caso de Uso: LearnNow</h2>
+      <p>Jimmy es director de la empresa LearnNow, que ofrece varios cursos de capacitación. Actualmente gestiona los cursos con Excel, pero el crecimiento de la empresa hace difícil mantener un panorama claro.</p>
+      <h2>La Solución</h2>
+      <p>Jimmy decide crear una aplicación para registrar participantes, ingresar nuevos cursos y programarlos en su agenda. Los instructores también tendrán una vista clara de sus clases y participantes.</p>
+      <h2>Recomendaciones de los Expertos</h2>
+      <p>Para manejar el proyecto correctamente, Jimmy recibe estos consejos de amigos expertos: trabajar en Agile, redactar una lista clara de requisitos y contar con un diseñador UX desde el inicio.</p>
+      <h2>Fases del Ciclo de Vida en Mendix</h2>
+      <ul>
+        <li><strong>Captura:</strong> Identificación del problema y generación de ideas con herramientas colaborativas como Buzz.</li>
+        <li><strong>Desarrollo:</strong> Creación de la aplicación usando Mendix Studio y Studio Pro con control de versiones y tareas basadas en historias de usuario.</li>
+        <li><strong>Despliegue:</strong> La app está disponible en dispositivos móviles y de escritorio.</li>
+        <li><strong>Iteración:</strong> Los usuarios proporcionan feedback que se implementa directamente en la app.</li>
+      </ul>
+</div>
+</section>
+<section id="create-project" class="unidad py-4 bg-white">
+  <div class="container"><h2>Crear nuevo proyecto</h2>
+    <ol>
+        <li>Haz clic en "Create App".</li>
+        <li>En la pestaña "Starter Apps", selecciona "Academy Blank App" y haz clic en "Use this App".</li>
+        <li>Nombre de la app: <strong>LearnNow Training Management</strong>.</li>
+        <li>Haz clic en "Create App".</li>
+      </ol>
+      <p>Al crear el proyecto automáticamente obtienes el rol de SCRUM Master, con permisos administrativos dentro del proyecto.</p>
+    </div>
+
+    <div class="container">
+      <h1>Explorar el Buzz</h1>
+      <p>El Buzz de la aplicación es como una línea de tiempo del desarrollo de LearnNow Training Management. Permite comunicarse con el equipo y registrar decisiones y preguntas importantes.</p>
+    </div>
+
+    <div class="container">
+      <h1>Metodología de Proyecto</h1>
+      <p>El enfoque Waterfall es tradicional, pero Agile permite iteraciones rápidas, ciclos cortos y colaboración constante. Mendix facilita Agile mediante Scrum, que incluye:</p>
+      <ul>
+        <li>Backlog de producto.</li>
+        <li>Sprints de duración fija con planificación y revisión.</li>
+        <li>Reuniones diarias para seguimiento.</li>
+        <li>Incrementos de producto y retroalimentación continua.</li>
+      </ul>
+    </div>
+
+    <div class="container">
+      <h1>Roles del Proyecto</h1>
+      <ul>
+        <li><strong>Product Owner:</strong> Define prioridades y comunica la visión.</li>
+        <li><strong>Scrum Master:</strong> Asegura que el equipo siga Scrum y elimina impedimentos.</li>
+        <li><strong>Equipo de Desarrollo:</strong> Construye la app, puede incluir ingenieros, diseñadores, arquitectos y testers.</li>
+      </ul>
+      <p>Mendix también permite roles adicionales como Performance Engineer o End User según necesidades del proyecto.</p>
+    </div>
+
+    <div class="container">
+      <h1>Crear Equipo en Mendix</h1>
+      <ul>
+        <li>Invitar nuevos miembros.</li>
+        <li>Eliminar miembros existentes.</li>
+        <li>Asignar roles y permisos.</li>
+      </ul>
+    </div>
+
+    <div class="container">
+      <h1>Historias de Usuario</h1>
+      <ul>
+        <li>Identificar el usuario final.</li>
+        <li>Determinar qué necesita hacer.</li>
+        <li>Definir cómo la aplicación le ayudará.</li>
+      </ul>
+      <p>Plantilla de historia de usuario: <strong>Como &lt;tipo de usuario&gt; quiero &lt;qué&gt; para &lt;valor de negocio&gt;</strong></p>
+    </div>
+
+    <div class="container">
+      <h1>Crear Wireframe</h1>
+      <p>Un wireframe ayuda a visualizar rápidamente las funcionalidades de la app. Jimmy y su equipo crean diferentes diseños de la página principal y los suben a la sección de documentos.</p>
+    </div>
+
+    <div class="container">
+      <h1>Agregar Historias de Usuario</h1>
+      <p>Las historias de usuario se agregan al backlog dentro de Mendix Studio. Esto ayuda al equipo a organizar el trabajo para cada sprint.</p>
+    </div>
+
+    <div class="container">
+      <h1>Iniciar Nuevo Sprint</h1>
+      <p>Se seleccionan historias de usuario del backlog y se asignan a un sprint. Durante el sprint, el equipo desarrolla funcionalidades, realiza pruebas y obtiene retroalimentación.</p>
+    </div>
+
+</div>
+</section>
+<section id="knowledge-check" class="unidad py-4 bg-white">
+  <div class="container"><h2>Revisión de conocimientos</h2>
+    <ol>
+      <li>Puedes crear una nueva aplicación desde el Portal de Desarrolladores de Mendix.<br>
+        a) Verdadero <br>
+        b) Falso
+      </li>
+      <li>Si un equipo Scrum se encuentra estancado por cosas fuera de su control, ¿quién es responsable de eliminar esos impedimentos?<br>
+        a) El Product Owner <br>
+        b) El Project Manager <br>
+        c) El Scrum Master <br>
+        d) El Equipo de Desarrollo
+      </li>
+      <li>¿Dónde capturas los requisitos de tu proyecto?<br>
+        a) En un documento de texto que compartes con los miembros de tu equipo.<br>
+        b) El Project Manager mantiene un documento de requisitos.<br>
+        c) En la pestaña Historias (Stories) de Mendix Studio.<br>
+        d) En la pestaña Historias (Stories) debajo de Colaborar (Collaborate) en el panel de control de tu proyecto.
+      </li>
+      <li>¿Cuántos roles predeterminados tiene un equipo de aplicación (App Team)?<br>
+        a) 5 <br>
+        b) 7 <br>
+        c) 6 <br>
+        d) 4
+      </li>
+    </ol>
+</div>
+</section>
+```
+
+  </section>
+
+  <!-- Módulo 3 (con sidebar propio y unidades .unidad) -->
+
+  <section id="mod3" class="py-5 bg-light">
+    <!-- Sidebar mostrado desde #sidebarMod3 -->
+    <div class="container">
+      <h1>Módulo 3</h1>
+      <p>Descripción breve módulo 3</p>
+    </div>
+
+```
+<!-- Unidades internas -->
+<section id="mod3-intro" class="unidad py-4 bg-white">
+  <div class="container"><h2>Introducción y Fase de Desarrollo</h2>
+     <p>En este módulo comenzarás a construir tu app usando el Desktop Modeler. Aprenderás a crear y editar páginas y botones, y a definir la estructura de datos con el Domain Model.</p>
+    <h5>La siguiente fase: Construyendo tu app</h5>
+    <ul>
+      <li>Prioriza las historias de usuario más valiosas.</li>
+      <li>Crea una página principal con acceso a otras secciones.</li>
+      <li>Agrega y configura botones y sus páginas correspondientes.</li>
+    </ul>
+    <p><em>Ejemplo:</em> Jimmy comienza por la historia de usuario: “Como administrador, quiero gestionar mis datos fácilmente”.</p>
+</div>
+</section>
+
+<section id="mod3-desktop" class="unidad py-4 bg-white">
+  <div class="container"><h2>Desktop Modeler y Página Principal</h2>
+    <h5>Abrir la app en Desktop Modeler</h5>
+    <ol>
+      <li>Desde el Developer Portal, selecciona <strong>Edit in Desktop Modeler</strong>.</li>
+      <li>Instala el Modeler si no lo tienes.</li>
+      <li>Inicia sesión y descarga el proyecto del Team Server.</li>
+    </ol>
+    <h5>Explorando el Modeler</h5>
+    <ul>
+      <li>Barra superior: acceso a funciones clave.</li>
+      <li>Panel izquierdo: Project Explorer.</li>
+      <li>Panel derecho: Toolbox, Propiedades, Conector.</li>
+      <li>Editor central y pestañas inferiores.</li>
+    </ul>
+    <h5>Crear la página principal</h5>
+    <ul>
+      <li>Usa el layout <strong>Atlas_Default</strong>.</li>
+      <li>Título: <strong>LearnNow Training Management</strong>.</li>
+    </ul>
+</div>
+</section>
+
+<section id="mod3-layout" class="unidad py-4 bg-white">
+  <div class="container"><h2>Estructura, Layout y Widgets</h2>
+    <p>Organiza la página en un layout grid con filas y columnas adaptables a distintos dispositivos.</p>
+    <ul>
+      <li>Usa 4 columnas (3+3+3+3).</li>
+      <li>Responsive: en tablets 2 columnas por fila.</li>
+    </ul>
+    <p>Contenido representado por botones para: Cursos, Lugares, Profesores, Alumnos.</p>
+</div>
+</section>
+
+<section id="mod3-botones" class="unidad py-4 bg-white">
+  <div class="container"><h2>Botones y Páginas</h2>
+    <ul>
+      <li>Usa el building block <strong>Card Action</strong>.</li>
+      <li>Personaliza el texto e ícono para cada uno.</li>
+    </ul>
+    <h5>Páginas</h5>
+    <ul>
+      <li>Crea páginas tipo <strong>List_Default</strong>:</li>
+      <ul>
+        <li>Course_Overview</li>
+        <li>Location_Overview</li>
+        <li>Teacher_Overview</li>
+        <li>Trainee_Overview</li>
+      </ul>
+      <li>Enlaza cada botón con su respectiva página.</li>
+    </ul>
+</div>
+</section>
+
+<section id="mod3-dominio" class="unidad py-4 bg-white">
+  <div class="container"><h2>Modelo de Dominio</h2>
+    <p>El Domain Model representa la estructura de datos de la app.</p>
+    <h5>Entidades:</h5>
+    <ul>
+      <li><strong>Course:</strong> Título, Descripción, Duración, Precio</li>
+      <li><strong>Location:</strong> Nombre, Dirección</li>
+      <li><strong>Teacher:</strong> Nombre, Email</li>
+      <li><strong>Trainee:</strong> Nombre, Dirección, Email</li>
+    </ul>
+<h5>Importar desde Recursos</h5>
+    <ul>
+      <li>Descarga el paquete del proyecto o módulo.</li>
+      <li>Desde Desktop Modeler: File > Import Project Package.</li>
+    </ul>
+    <h5>Importar Historias de Usuario</h5>
+    <ol>
+      <li>Descarga el archivo Excel desde Recursos.</li>
+      <li>Importa en Collaborate > Stories.</li>
+    </ol>
+    <h5>Actualizar Módulo</h5>
+    <ol>
+      <li>Descarga el módulo actualizado.</li>
+      <li>Importa y reemplaza el módulo en el proyecto.</li>
+    </ol></div>
+</section>
+
+<section id="mod3-import" class="unidad py-4 bg-white">
+  <div class="container"><h2>Importar Proyecto</h2>
+<ul>
+      <li>Uso básico del Desktop Modeler</li>
+      <li>Layout responsive y widgets</li>
+      <li>Botones y enlaces entre páginas</li>
+      <li>Creación del modelo de dominio</li>
+    </ul></div>
+</section>
+
+<section id="mod3-check" class="unidad py-4 bg-white">
+  <div class="container"><h2>Preguntas de Repaso</h2>
+<ol>
+      <li>¿Desde dónde accedes al Domain Model en el Desktop Modeler?<br>
+        <span class="text-success">a) Project Explorer</span></li>
+      <li>¿El valor 1.23 se almacena en qué tipo de atributo?<br>
+        <span class="text-success">c) Decimal</span></li>
+      <li>¿Para qué sirve el tipo Enumeration?<br>
+        <span class="text-success">b) Lista</div>
+</section>
+```
+
+  </section>
+
+</main>
+
+<!-- Footer -->
+
+<footer class="py-4 bg-dark text-white text-center mt-auto">
+  <div class="container">
+    <p>&copy; 2025 Mendix Academy · Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.x/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* Lógica unificada y robusta para mostrar secciones y los sidebars correspondientes */
+
+const sidebarMap = {
+  // secciones que usan sidebar del módulo 1
+  "welcome": "sidebar",
+  "interfaz": "sidebar",
+  "ecosistemaMendix": "sidebar",
+  "descargaMendix": "sidebar",
+  "setUpPerfil": "sidebar",
+  "summary": "sidebar",
+  "revisionCono": "sidebar",
+  // módulos con sidebars propios
+  "mod2": "sidebarInterfaz",
+  "mod3": "sidebarMod3",
+  // inicio/no sidebar -> null
+  "inicio": null,
+  "modulos": null,
+  "objetivos": null,
+  "recursos": null
+};
+
+function hideAllMainSections() {
+  document.querySelectorAll('main > section').forEach(s => s.style.display = 'none');
+}
+function hideAllUnits() {
+  document.querySelectorAll('.unidad').forEach(u => u.style.display = 'none');
+}
+function hideAllSidebars() {
+  document.querySelectorAll('.sidebar').forEach(sb => sb.style.display = 'none');
+  // además quitar clase with-sidebar de todas las secciones visibles
+  document.querySelectorAll('main > section').forEach(sec => sec.classList.remove('with-sidebar'));
+}
+
+function mostrarSeccion(id) {
+  // Ocultar todo
+  hideAllMainSections();
+  hideAllUnits();
+  hideAllSidebars();
+
+  // Mostrar sección principal
+  const seccion = document.getElementById(id);
+  if (!seccion) {
+    console.warn("mostrarSeccion: sección no encontrada:", id);
+    return;
+  }
+  seccion.style.display = 'block';
+
+  // Mostrar sidebar correspondiente (si existe)
+  const sidebarId = sidebarMap[id];
+  if (sidebarId) {
+    const sb = document.getElementById(sidebarId);
+    if (sb) {
+      sb.style.display = 'block';
+      // marcar que la sección tiene sidebar (para empujar contenido)
+      seccion.classList.add('with-sidebar');
+
+      // auto-marca active del primer item relacionado con la sección (si existe)
+      sb.querySelectorAll('.list-group-item').forEach(it => it.classList.remove('active'));
+      const itemAct = Array.from(sb.querySelectorAll('.list-group-item')).find(it => {
+        const on = it.getAttribute('onclick') || '';
+        return on.includes(id);
+      });
+      if (itemAct) itemAct.classList.add('active');
+
+      // Si el módulo tiene unidades anidadas (mod2/mod3), mostrar la primera unidad
+      if (id === 'mod2' || id === 'mod3') {
+        const firstUnit = seccion.querySelector('.unidad');
+        if (firstUnit) {
+          // esconder todas las unidades y mostrar la primera
+          hideAllUnits();
+          firstUnit.style.display = 'block';
+          // intentar marcar el item del sidebar que apunta a esa unidad
+          const firstId = firstUnit.id;
+          const itemUnidad = Array.from(sb.querySelectorAll('.list-group-item')).find(it => {
+            return (it.getAttribute('onclick') || '').includes(firstId);
+          });
+          if (itemUnidad) {
+            sb.querySelectorAll('.list-group-item').forEach(i=>i.classList.remove('active'));
+            itemUnidad.classList.add('active');
+          }
+        }
+      }
+    } else {
+      console.warn("mostrarSeccion: sidebar configurado pero no existe en DOM:", sidebarId);
+    }
+  } else {
+    // No sidebar para esta sección -> sin margin shift
+    seccion.classList.remove('with-sidebar');
+  }
+
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function mostrarUnidad(idUnidad) {
+  // esconder todas las unidades
+  hideAllUnits();
+
+  const unidad = document.getElementById(idUnidad);
+  if (!unidad) {
+    console.warn("mostrarUnidad: unidad no encontrada:", idUnidad);
+    return;
+  }
+  unidad.style.display = 'block';
+
+  // encontrar módulo padre (el ancestro directo que sea mod2 o mod3)
+  const modPadre = unidad.closest('#mod2') || unidad.closest('#mod3');
+  if (modPadre) {
+    // Mostrar módulo padre si no estaba visible y su sidebar
+    if (window.getComputedStyle(modPadre).display === 'none') {
+      mostrarSeccion(modPadre.id);
+      // mostrarSeccion ya hará visible la primera unidad; la substituimos
+      hideAllUnits();
+      unidad.style.display = 'block';
+    }
+    modPadre.classList.add('with-sidebar');
+  }
+
+  // marcar active en el sidebar correspondiente
+  document.querySelectorAll('.sidebar').forEach(sb => {
+    sb.querySelectorAll('.list-group-item').forEach(i => i.classList.remove('active'));
+    const item = Array.from(sb.querySelectorAll('.list-group-item')).find(it => {
+      return (it.getAttribute('onclick') || '').includes(idUnidad);
+    });
+    if (item) item.classList.add('active');
+  });
+
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+/* Inicializar vista de inicio al cargar la página */
+document.addEventListener('DOMContentLoaded', () => {
+  mostrarSeccion('inicio');
+});
+</script>
+
+</body>
+</html>

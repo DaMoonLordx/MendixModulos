@@ -1,0 +1,23 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* asegura que el body ocupe toda la altura de la ventana */
+}
+
+#landing, section {
+  flex: 1; /* ocupa todo el espacio disponible */
+}
+
+footer {
+  flex-shrink: 0; /* evita que el footer se encoja */
+}
+
+
+  [id^="sidebar"] {
+    z-index: 1050;
+  }
